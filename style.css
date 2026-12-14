@@ -1,0 +1,290 @@
+/* Christmas.exe — complete stylesheet */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(ellipse at center, #17382a, #07120d);
+    color: #b7d5c1;
+    font-family: "Courier New", monospace;
+}
+
+.card {
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+    padding: 30px 20px;
+    text-align: center;
+    background: #0c1c15;
+    border: 1px solid #355443;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #00000050;
+    position: relative;
+}
+
+header {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #91b49c;
+}
+
+.status { font-size: 11px; margin: 25px 0; }
+
+h1 {
+    font-size: 25px;
+    color: #f3d58c;
+    overflow-wrap: anywhere;
+}
+
+/* C-generated Christmas tree */
+.tree-scene {
+    position: relative;
+    width: 100%;
+    margin: 25px auto;
+    padding-bottom: 65px;
+}
+
+#tree {
+    width: max-content;
+    margin: 0 auto;
+    font-family: "Courier New", monospace;
+    font-size: clamp(11px, 4vw, 17px);
+    line-height: 1.1;
+    text-align: left;
+}
+
+.green { color: #69c68c; }
+.red   { color: #ff8585; }
+.gold  { color: #ffdc79; }
+.cyan  { color: #a7e6ed; }
+.trunk { color: #b99467; }
+.star  {
+    color: #ffdc79;
+    text-shadow: 0 0 12px #ffd966, 0 0 24px #ffd96670;
+}
+
+.light { animation: twinkle 1.8s infinite alternate; }
+.light:nth-child(3n) { animation-delay: 0.7s; }
+@keyframes twinkle {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+/* Yuki and Tiffany */
+.poodle {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    z-index: 1;
+}
+.poodle.left { left: 0; width: 27%; max-width: 90px; }
+.poodle.right { right: 0; width: 31%; max-width: 110px; }
+
+.poodle-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 3px 8px #00000040);
+    animation: poodleBounce 4s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+.poodle.right .poodle-img { animation-delay: 2s; }
+.poodle-name {
+    font-size: 11px;
+    color: #f3d58c;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+@keyframes poodleBounce {
+    0%, 80%, 94%, 100% { transform: translateY(0); }
+    87% { transform: translateY(-6px); }
+}
+
+/* Two decorative gifts — not the interactive presents */
+.dog-gifts {
+    position: absolute;
+    left: 48%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: clamp(7px, 2.7vw, 16px);
+    align-items: flex-end;
+    width: 38%;
+    justify-content: center;
+    pointer-events: none;
+}
+.gift-box {
+    --ribbon: #c63f4c;
+    --ribbon-light: #d74e5b;
+    --paper-top: #fff5df;
+    --paper-bottom: #eed8aa;
+    --lid: #f7e8c6;
+    --edge: #ccb47b;
+    position: relative;
+    flex: 0 1 48px;
+    min-width: 0;
+    height: clamp(26px, 9vw, 40px);
+    border-radius: 5px;
+    border: 1px solid var(--edge);
+    background: linear-gradient(to right,
+        transparent 38%, var(--ribbon) 38%,
+        var(--ribbon) 62%, transparent 62%),
+        linear-gradient(var(--paper-top), var(--paper-bottom));
+    box-shadow: 0 4px 10px #00000030;
+}
+.gift-box::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    right: -3px;
+    top: -5px;
+    height: 11px;
+    border: 1px solid var(--edge);
+    border-radius: 4px;
+    background: linear-gradient(to right,
+        transparent 39%, var(--ribbon) 39%,
+        var(--ribbon) 61%, transparent 61%), var(--lid);
+}
+.gift-bow {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 9px;
+    border-radius: 3px;
+    background: var(--ribbon);
+    z-index: 1;
+}
+.gift-bow::before,
+.gift-bow::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 12px;
+    height: 9px;
+    border: 2px solid var(--ribbon);
+    background: var(--ribbon-light);
+    box-shadow: inset 0 1px 2px #ffffff30;
+}
+.gift-bow::before {
+    right: 5px;
+    border-radius: 50% 50% 15% 50%;
+    transform: rotate(22deg);
+}
+.gift-bow::after {
+    left: 5px;
+    border-radius: 50% 50% 50% 15%;
+    transform: rotate(-22deg);
+}
+.yuki-gift {
+    --ribbon: #b82f40;
+    --ribbon-light: #db5261;
+}
+.tiffany-gift {
+    --ribbon: #235b40;
+    --ribbon-light: #428060;
+    --paper-top: #f6dfa2;
+    --paper-bottom: #deb75e;
+    --lid: #ecd08a;
+    --edge: #b48b33;
+}
+.bone-tag {
+    position: absolute;
+    right: -6px;
+    top: 8px;
+    font-size: 12px;
+    line-height: 1;
+    transform: rotate(-18deg);
+    filter: drop-shadow(0 1px 2px #00000030);
+    z-index: 2;
+}
+
+/* Personalized greeting and interactive gifts */
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #477359;
+    border-radius: 8px;
+    background: #15291e;
+    color: #ffffff;
+    font: inherit;
+    font-size: 16px;
+    text-align: center;
+}
+input:focus-visible { outline: 2px solid #f3d58c; outline-offset: 3px; }
+.instruction { margin-top: 25px; font-size: 13px; }
+.gifts { display: flex; justify-content: center; gap: clamp(8px, 4vw, 20px); }
+.gifts button {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    font-size: clamp(32px, 10vw, 40px);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.gifts button:hover, .gifts button:focus-visible { transform: translateY(-5px); }
+.gifts button:focus-visible { outline: 2px solid #f3d58c; border-radius: 8px; }
+.gifts button:active { transform: scale(0.9); }
+#message {
+    color: #f3d58c;
+    line-height: 1.7;
+    min-height: 25px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #355443;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #91b49c;
+}
+
+/* Gentle falling snow */
+#snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+.snowflake {
+    position: absolute;
+    top: -10px;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 5px #ffffff50;
+    animation: snowfall linear infinite;
+}
+@keyframes snowfall {
+    from { transform: translate(0, -10px); }
+    to { transform: translate(30px, 105vh); }
+}
+
+/* Small phone screens */
+@media (max-width: 360px) {
+    body { padding: 12px; }
+    .card { padding: 25px 12px; }
+    header { letter-spacing: 2px; }
+    #tree { font-size: clamp(9px, 4vw, 14px); }
+    .poodle-name { font-size: 10px; }
+    .bone-tag { font-size: 10px; right: -4px; }
+    h1 { font-size: 22px; }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    .light, .poodle-img { animation: none; }
+    .snowflake { display: none; }
+    .gifts button { transition: none; }
+}

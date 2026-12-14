@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas.exe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <main class="card">
+        <header>NORTH POLE OS — v.2026</header>
+        <p class="status">Christmas magic successfully loaded.</p>
+
+        <div class="tree-scene">
+            <pre id="tree" role="img" aria-label="Decorated Christmas tree"></pre>
+
+            <div class="poodle left">
+                <img src="images/yuki.png" class="poodle-img" alt="Yuki, a white poodle wearing a red Christmas bow">
+                <div class="poodle-name">Yuki</div>
+            </div>
+
+            <div class="dog-gifts" aria-hidden="true">
+                <div class="gift-box yuki-gift">
+                    <span class="gift-bow"></span>
+                    <span class="bone-tag">🦴</span>
+                </div>
+                <div class="gift-box tiffany-gift">
+                    <span class="gift-bow"></span>
+                </div>
+            </div>
+
+            <div class="poodle right">
+                <img src="images/tiffany.png" class="poodle-img" alt="Tiffany, an apricot poodle wearing a green Christmas bow">
+                <div class="poodle-name">Tiffany</div>
+            </div>
+        </div>
+
+        <h1 id="greeting">Merry Christmas!</h1>
+        <input type="text" id="name" maxlength="40"
+               aria-label="Your name" placeholder="Enter your name...">
+
+        <p class="instruction">Choose your Christmas present.</p>
+        <div class="gifts">
+            <button type="button" onclick="openGift(0)" aria-label="Open gift 1">🎁</button>
+            <button type="button" onclick="openGift(1)" aria-label="Open gift 2">🎁</button>
+            <button type="button" onclick="openGift(2)" aria-label="Open gift 3">🎁</button>
+        </div>
+        <p id="message" aria-live="polite"></p>
+
+        <footer>
+            Made with love &amp; a little bit of C.
+            <br><br>
+            With love from<br>
+            Feiyi, Yuki &amp; Tiffany ♡
+        </footer>
+    </main>
+
+    <script src="christmas-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
